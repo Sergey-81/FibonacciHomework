@@ -5,10 +5,12 @@
 
 **Реализация:**
 
+```cpp
 int fibonacci_naive(int n) {
     if (n <= 1) return n;
     return fibonacci_naive(n-1) + fibonacci_naive(n-2);
 }
+```
 
 Что я понял про этот алгоритм:
 
@@ -34,6 +36,7 @@ F(1) - 5 раз
 
 **Реализация с запоминанием:**
 
+```cpp
 int fibonacci_dp(int n, vector<int>& memo) {
     if (n <= 1) return n;
     if (memo[n] != -1) return memo[n];
@@ -41,6 +44,7 @@ int fibonacci_dp(int n, vector<int>& memo) {
     memo[n] = fibonacci_dp(n-1, memo) + fibonacci_dp(n-2, memo);
     return memo[n];
 }
+```
 
 Как это работает:
 
